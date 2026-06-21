@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네이버 - 기술로 세상을 연결하는 글로벌 테크 플랫폼</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        naver: '#03C75A',
+                        dark: '#111827',
+                        gray: {
+                            50: '#F9FAFB',
+                            100: '#F3F4F6',
+                            900: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #111827;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee Animation for Section 7 */
+        .marquee-container {
+            display: flex;
+            width: 200%;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Map Pin Hover */
+        .map-pin {
+            transition: transform 0.3s ease;
+        }
+        .map-pin:hover {
+            transform: scale(1.3) translateY(-5px);
+        }
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .map-pin:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(-10px);
+        }
+
+        /* Hero Scroll Arrow */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+
+        /* Tech Section Particle Canvas */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-naver selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-100" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-tighter text-naver">NAVER</a>
+            <div class="hidden md:flex space-x-8 font-semibold text-gray-700">
+                <a href="#about" class="hover:text-naver transition-colors">About Us</a>
+                <a href="#ecosystem" class="hover:text-naver transition-colors">Ecosystem</a>
+                <a href="#tech" class="hover:text-naver transition-colors">Tech & AI</a>
+                <a href="#global" class="hover:text-naver transition-colors">Global</a>
+                <a href="#esg" class="hover:text-naver transition-colors">ESG</a>
+                <a href="#culture" class="hover:text-naver transition-colors">Careers</a>
+            </div>
+            <button class="md:hidden text-2xl text-gray-900"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="relative w-full h-screen flex flex-col justify-center items-center overflow-hidden">
+        <!-- Background Image/Video Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" alt="" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 mt-16 reveal active">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                기술로 세상을 연결하는<br>
+                <span class="text-naver">글로벌 테크 플랫폼</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-300 font-light max-w-2xl mx-auto">
+                일상을 넘어, 끝없는 가능성의 생태계를 창조합니다.
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 z-10 text-white flex flex-col items-center animate-bounce-slow">
+            <span class="text-sm font-light mb-2 tracking-widest uppercase">Scroll Down</span>
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Section 2: About Us -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">About Us</h2>
+                <p class="text-gray-500 text-lg md:text-xl">끊임없는 도전으로 혁신의 마일스톤을 세워갑니다.</p>
+            </div>
+
+            <!-- Timeline UI -->
+            <div class="relative border-l-2 border-gray-100 ml-4 md:ml-0 md:mx-auto md:w-2/3">
+                <!-- Timeline Item 1 -->
+                <div class="mb-12 ml-8 relative group">
+                    <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-gray-200 border-4 border-white group-hover:bg-naver transition-colors"></span>
+                    <h3 class="text-xl font-bold text-naver mb-1">1999</h3>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">네이버컴(주) 설립</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">자체 개발한 검색 엔진을 기반으로 대한민국 인터넷 생태계의 포문을 열었습니다.</p>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="mb-12 ml-8 relative group">
+                    <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-gray-200 border-4 border-white group-hover:bg-naver transition-colors"></span>
+                    <h3 class="text-xl font-bold text-naver mb-1">2002</h3>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">'지식iN' 서비스 오픈</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">사용자가 직접 묻고 답하는 새로운 형태의 정보 공유 플랫폼으로 검색의 패러다임을 바꿨습니다.</p>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="mb-12 ml-8 relative group">
+                    <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-gray-200 border-4 border-white group-hover:bg-naver transition-colors"></span>
+                    <h3 class="text-xl font-bold text-naver mb-1">2011</h3>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">모바일 메신저 'LINE' 출시</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">아시아를 넘어 전 세계 수억 명이 사용하는 글로벌 모바일 플랫폼으로 도약했습니다.</p>
+                </div>
+                <!-- Timeline Item 4 -->
+                <div class="ml-8 relative group">
+                    <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-naver border-4 border-white shadow-[0_0_15px_rgba(3,199,90,0.5)]"></span>
+                    <h3 class="text-xl font-bold text-naver mb-1">2023 - Present</h3>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">초거대 AI '하이퍼클로바X' 공개</h4>
+                    <p class="text-gray-600 font-light leading-relaxed">글로벌 수준의 초대규모 AI 기술력을 바탕으로 새로운 B2B/B2C 생태계를 구축하고 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Our Ecosystem -->
+    <section id="ecosystem" class="py-24 md:py-32 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">Our Ecosystem</h2>
+                <p class="text-gray-500 text-lg md:text-xl">일상을 다채롭게 채우는 4대 핵심 비즈니스 영역</p>
+            </div>
+
+            <!-- 2x2 Grid Card UI -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- Card 1: Search -->
+                <div class="bg-white rounded-3xl p-10 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group cursor-pointer border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center text-3xl mb-6 group-hover:bg-naver group-hover:text-white transition-all">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Search & AI</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">최고 수준의 검색 기술과 사용자 맞춤형 AI 알고리즘으로 정보의 가치를 극대화합니다.</p>
+                </div>
+                
+                <!-- Card 2: Commerce -->
+                <div class="bg-white rounded-3xl p-10 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group cursor-pointer border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center text-3xl mb-6 group-hover:bg-naver group-hover:text-white transition-all">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Commerce</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">스마트스토어와 브랜드스토어를 통해 SME와 브랜드가 함께 성장하는 상생 쇼핑 생태계를 조성합니다.</p>
+                </div>
+
+                <!-- Card 3: Content -->
+                <div class="bg-white rounded-3xl p-10 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group cursor-pointer border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center text-3xl mb-6 group-hover:bg-naver group-hover:text-white transition-all">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Content</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">웹툰, 스노우, 제페토 등 창의적인 글로벌 스토리테크 플랫폼으로 전 세계 유저와 소통합니다.</p>
+                </div>
+
+                <!-- Card 4: Fintech -->
+                <div class="bg-white rounded-3xl p-10 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group cursor-pointer border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gray-50 text-gray-400 flex items-center justify-center text-3xl mb-6 group-hover:bg-naver group-hover:text-white transition-all">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Fintech</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">네이버페이를 중심으로 결제부터 금융 서비스까지, 혁신적이고 안전한 테크핀 경험을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Future Tech & AI -->
+    <section id="tech" class="relative py-24 md:py-32 bg-gray-900 text-white overflow-hidden">
+        <!-- Interactive Particle Canvas -->
+        <canvas id="particle-canvas"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Future Tech & AI</h2>
+                <p class="text-gray-400 text-lg md:text-xl">데이터의 한계를 넘는 네이버의 미래 핵심 기술력</p>
+            </div>
+
+            <!-- Tab UI -->
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-4 mb-12" id="tech-tabs">
+                    <button class="tab-btn px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all bg-naver text-white shadow-lg shadow-naver/30" data-target="tab-ai">HyperCLOVA X</button>
+                    <button class="tab-btn px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all bg-gray-800 text-gray-400 hover:text-white" data-target="tab-robot">Robotics & 1784</button>
+                    <button class="tab-btn px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all bg-gray-800 text-gray-400 hover:text-white" data-target="tab-cloud">Naver Cloud</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12 min-h-[300px]">
+                    <!-- AI Content -->
+                    <div id="tab-ai" class="tab-content block animate-fade-in">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="w-full md:w-1/2">
+                                <h3 class="text-3xl font-bold mb-4 text-naver">하이퍼클로바X</h3>
+                                <p class="text-gray-300 leading-relaxed font-light mb-6">
+                                    한국어와 한국 문화에 대한 높은 이해도를 바탕으로, 누구나 쉽고 편리하게 AI를 활용할 수 있는 생태계를 만듭니다. 검색, 대화, 창작 등 다양한 서비스에 융합되어 새로운 가치를 창출합니다.
+                                </p>
+                                <ul class="space-y-2 text-gray-400 font-light">
+                                    <li><i class="fas fa-check text-naver mr-2"></i> 초대규모 한국어 AI 엔진</li>
+                                    <li><i class="fas fa-check text-naver mr-2"></i> B2B 클라우드 솔루션 연동</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 h-48 bg-gray-800 rounded-2xl flex items-center justify-center border border-gray-700 relative overflow-hidden">
+                                <!-- Abstract visual for AI -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-naver/20 to-transparent"></div>
+                                <i class="fas fa-brain text-6xl text-naver/70 animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Robotics Content -->
+                    <div id="tab-robot" class="tab-content hidden animate-fade-in">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="w-full md:w-1/2 h-48 bg-gray-800 rounded-2xl flex items-center justify-center border border-gray-700 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent"></div>
+                                <i class="fas fa-robot text-6xl text-gray-400 animate-bounce-slow"></i>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <h3 class="text-3xl font-bold mb-4 text-white">Robotics & 1784 사옥</h3>
+                                <p class="text-gray-300 leading-relaxed font-light mb-6">
+                                    세계 최초의 로봇 친화형 건물 1784. 자율주행 로봇 '루키'가 커피와 택배를 배달하며, 클라우드와 5G 통신망을 통해 다수의 로봇을 동시에 제어하는 ARC(AI-Robot-Cloud) 시스템이 가동됩니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Content -->
+                    <div id="tab-cloud" class="tab-content hidden animate-fade-in">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="w-full md:w-1/2">
+                                <h3 class="text-3xl font-bold mb-4 text-white">Naver Cloud Platform</h3>
+                                <p class="text-gray-300 leading-relaxed font-light mb-6">
+                                    압도적인 인프라와 강력한 보안 기술을 바탕으로 국내 최고 수준의 퍼블릭 클라우드를 제공합니다. 공공, 금융, 의료 등 다양한 산업군의 디지털 전환(DX)을 리드하고 있습니다.
+                                </p>
+                            </div>
+                            <div class="w-full md:w-1/2 h-48 bg-gray-800 rounded-2xl flex items-center justify-center border border-gray-700 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-transparent"></div>
+                                <i class="fas fa-cloud text-6xl text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Global Footprint -->
+    <section id="global" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 reveal">
+            <!-- Top Images (Replaces the Map) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-16 md:mb-24">
+                <div class="w-full h-[300px] md:h-[500px] rounded-2xl overflow-hidden bg-gray-100 relative group">
+                    <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=2070&auto=format&fit=crop" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="w-full h-[300px] md:h-[500px] rounded-2xl overflow-hidden bg-gray-100 relative group">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+            </div>
+
+            <!-- Bottom Text Section (Matches Image 2 Layout) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+                <!-- Left: Big Headline -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl lg:text-7xl font-black text-gray-900 tracking-tight leading-tight uppercase break-keep">
+                        Global<br>
+                        Footprint
+                    </h2>
+                </div>
+                
+                <!-- Right: Description -->
+                <div class="pt-2 lg:pt-4">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6 break-keep">세계를 무대로 확장하는 네이버의 생태계</h3>
+                    <p class="text-gray-500 font-light text-lg leading-relaxed mb-10 break-keep">
+                        네이버는 웹툰, 제페토 등 압도적인 글로벌 포트폴리오를 통해 전 세계 수억 명의 사용자와 만나고 있습니다. 북미, 유럽, 아시아를 아우르는 혁신적인 플랫폼 비즈니스로 국경 없는 디지털 경험을 제공합니다.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex flex-col md:flex-row md:items-center border-b border-gray-100 pb-4">
+                            <span class="text-naver font-bold text-lg w-40 mb-2 md:mb-0">North America</span>
+                            <span class="text-gray-600 font-light">WEBTOON 글로벌 1위 플랫폼 도약 (MAU 8,500만+)</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center border-b border-gray-100 pb-4">
+                            <span class="text-naver font-bold text-lg w-40 mb-2 md:mb-0">Japan / Asia</span>
+                            <span class="text-gray-600 font-light">LINE 국민 메신저 등극 및 경영 통합</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center border-b border-gray-100 pb-4">
+                            <span class="text-naver font-bold text-lg w-40 mb-2 md:mb-0">Europe</span>
+                            <span class="text-gray-600 font-light">네이버랩스 유럽 (AI 거점), 커머스 플랫폼 투자</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center">
+                            <span class="text-naver font-bold text-lg w-40 mb-2 md:mb-0">Global</span>
+                            <span class="text-gray-600 font-light">ZEPETO 글로벌 누적 가입자 3억 명 돌파</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: ESG & Sustainability -->
+    <section id="esg" class="py-24 md:py-32 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 reveal">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Text & Stats -->
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6">ESG & Sustainability</h2>
+                    <p class="text-gray-600 text-lg md:text-xl font-light mb-12 leading-relaxed">
+                        자연과 공존하는 친환경 인프라 구축, 그리고 중소상공인(SME) 및 창작자와 함께 성장하는 따뜻한 생태계를 만들어갑니다.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-4xl md:text-5xl font-extrabold text-naver mb-2">
+                                <span class="counter" data-target="100">0</span>%
+                            </div>
+                            <p class="text-gray-900 font-bold mb-1">재생에너지 전환</p>
+                            <p class="text-sm text-gray-500 font-light">2040 RE100 달성 목표</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-extrabold text-naver mb-2">
+                                <span class="counter" data-target="460">0</span>만
+                            </div>
+                            <p class="text-gray-900 font-bold mb-1">SME 상생 협력</p>
+                            <p class="text-sm text-gray-500 font-light">스마트스토어 활성 판매자</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-extrabold text-naver mb-2">
+                                <span class="counter" data-target="1.1">0.0</span>
+                            </div>
+                            <p class="text-gray-900 font-bold mb-1">최고 수준의 PUE</p>
+                            <p class="text-sm text-gray-500 font-light">친환경 데이터센터 '각 세종'</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-extrabold text-naver mb-2">
+                                <span class="counter" data-target="1000">0</span>+
+                            </div>
+                            <p class="text-gray-900 font-bold mb-1">프로젝트 꽃</p>
+                            <p class="text-sm text-gray-500 font-light">누적 상생 지원 캠페인</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image -->
+                <div class="w-full lg:w-1/2">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000&auto=format&fit=crop" alt="" class="w-full h-auto object-cover aspect-video lg:aspect-square">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="font-bold text-lg">데이터센터 '각 세종'</p>
+                            <p class="font-light text-sm opacity-80">자연과 첨단 기술의 조화</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Culture & Careers -->
+    <section id="culture" class="py-24 md:py-32 bg-white overflow-hidden">
+        <div class="text-center mb-16 px-6 reveal">
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">Culture & Careers</h2>
+            <p class="text-gray-500 text-lg md:text-xl">자율적이고 혁신적인 팀 네이버의 일하는 방식</p>
+        </div>
+
+        <!-- Marquee Photo Gallery -->
+        <div class="relative w-full h-[250px] md:h-[350px] overflow-hidden bg-gray-50 mb-16 flex items-center reveal">
+            <div class="marquee-container space-x-6 px-6 h-[200px] md:h-[300px]">
+                <!-- Duplicate items for infinite scroll effect -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                
+                <!-- Repeated -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=500&auto=format&fit=crop" alt="" class="h-full rounded-2xl object-cover min-w-[300px]">
+            </div>
+        </div>
+
+        <div class="text-center px-6 reveal">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">함께 성장할 인재를 찾습니다</h3>
+            <a href="#" class="inline-block bg-naver text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-green-600 transition-colors shadow-lg shadow-naver/30 transform hover:-translate-y-1">
+                채용 페이지 바로가기 <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 8: Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-1">
+                <h4 class="text-white text-xl font-black mb-6">NAVER</h4>
+                <p class="text-sm font-light leading-relaxed mb-6">
+                    기술로 세상을 연결하고,<br>
+                    더 나은 내일을 만들어갑니다.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-naver hover:text-white transition-colors"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-naver hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-naver hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h5 class="text-white font-bold mb-4">Company</h5>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#" class="hover:text-white transition-colors">네이버 소개</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">네이버 연혁</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">주요 서비스</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">프로젝트 꽃</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-white font-bold mb-4">Investors</h5>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#" class="hover:text-white transition-colors">기업지배구조</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">재무정보</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">공시정보</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">IR 자료</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-white font-bold mb-4">Legal</h5>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#" class="text-white hover:underline">개인정보처리방침</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">이용약관</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">책임의 한계와 법적고지</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">고객센터</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-light">
+            <p>경기도 성남시 분당구 정자일로 95, NAVER 1784</p>
+            <p class="mt-4 md:mt-0">© NAVER Corp. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+            
+            reveals.forEach(reveal => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // init
+
+        // 2. Navbar Background Change on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+
+        // 3. Tab Menu Logic (Section 4)
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-naver', 'text-white', 'shadow-lg', 'shadow-naver/30');
+                    b.classList.add('bg-gray-800', 'text-gray-400');
+                });
+                // Set active button
+                btn.classList.remove('bg-gray-800', 'text-gray-400');
+                btn.classList.add('bg-naver', 'text-white', 'shadow-lg', 'shadow-naver/30');
+
+                // Hide all content
+                tabContents.forEach(c => {
+                    c.classList.remove('block');
+                    c.classList.add('hidden');
+                });
+                
+                // Show targeted content
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.remove('hidden');
+                document.getElementById(targetId).classList.add('block');
+            });
+        });
+
+        // 4. Number Count-up Animation (Section 6)
+        const counters = document.querySelectorAll('.counter');
+        let hasCounted = false;
+
+        const countUp = () => {
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const isDecimal = target % 1 !== 0;
+                const duration = 2000; // 2 seconds
+                const start = 0;
+                let startTime = null;
+
+                const animation = (currentTime) => {
+                    if (!startTime) startTime = currentTime;
+                    const progress = currentTime - startTime;
+                    const percentage = Math.min(progress / duration, 1);
+                    
+                    // Easing function (easeOutExpo)
+                    const easeProgress = percentage === 1 ? 1 : 1 - Math.pow(2, -10 * percentage);
+                    
+                    const currentVal = (easeProgress * target).toFixed(isDecimal ? 1 : 0);
+                    counter.innerText = currentVal;
+
+                    if (progress < duration) {
+                        requestAnimationFrame(animation);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                requestAnimationFrame(animation);
+            });
+        };
+
+        // Observer for counter
+        const esgSection = document.getElementById('esg');
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !hasCounted) {
+                countUp();
+                hasCounted = true;
+            }
+        }, { threshold: 0.5 });
+        if(esgSection) observer.observe(esgSection);
+
+        // 5. Interactive Particle Canvas Background (Section 4)
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            init();
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            const numberOfParticles = (canvas.height * canvas.width) / 15000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                const size = (Math.random() * 2) + 1;
+                const x = (Math.random() * ((canvas.width - size * 2) - (size * 2)) + size * 2);
+                const y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size * 2);
+                const directionX = (Math.random() * 0.4) - 0.2;
+                const directionY = (Math.random() * 0.4) - 0.2;
+                const color = 'rgba(255, 255, 255, 0.1)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animateCanvas() {
+            requestAnimationFrame(animateCanvas);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    const distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                                     ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacityValue * 0.05})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Start Canvas Animation safely
+        window.onload = function() {
+            init();
+            animateCanvas();
+        }
+    </script>
+</body>
+</html>
